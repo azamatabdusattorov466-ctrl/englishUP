@@ -103,8 +103,8 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:
 .bnav-pother.active .bnav-plabel2{color:#222}
 .bnav-pscore{font-size:12px;color:#666;font-family:Arial,sans-serif}
 #bnav-spacer{flex:1}
-#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
-#sub-btn:hover{background:#d0d0d0;color:#111}
+#sub-btn{height:44px;min-width:82px;padding:0 14px;background:#c9680b;border:none;border-left:1px solid #a95608;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:700;color:#fff;font-family:Arial,sans-serif}
+#sub-btn:hover{background:#a95608}
 #res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
 #res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
 #res-modal::-webkit-scrollbar{width:6px}
@@ -190,7 +190,7 @@ tr.rr-no{background:#fff5f5}
       <span class="bnav-pscore" id="pts3">0 of 14</span>
     </div>
     <div id="bnav-spacer"></div>
-    <button id="sub-btn" onclick="showResults()" title="Submit">✓</button>
+    <button id="sub-btn" onclick="showResults()" title="Finish mock">Finish</button>
   </div>
 </div>
 
@@ -506,6 +506,7 @@ function normalizeAns(v){
 function isCorrect(n){return normalizeAns(ans[n]||'')===normalizeAns(AK[n].toString());}
 
 function showResults(){
+  if(typeof readingTimer !== 'undefined') clearInterval(readingTimer);
   const partNames={1:'Passage 1 – Fishbourne Roman Palace (Q1–13)',2:'Passage 2 – Insect Decision-Making (Q14–26)',3:'Passage 3 – Fear of the Unknown (Q27–40)'};
   let total=0,html='';
   for(let p=1;p<=3;p++){
