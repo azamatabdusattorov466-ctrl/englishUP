@@ -17,26 +17,3 @@ if (menuToggle && mainNav) {
     });
   });
 }
-
-const loginForm = document.querySelector("#login-form");
-
-if (loginForm) {
-  loginForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!loginForm.reportValidity()) return;
-
-    const name = loginForm.querySelector("#name").value.trim();
-    const message = loginForm.querySelector("#login-message");
-
-    try {
-      sessionStorage.setItem("eduStarStudentName", name);
-      window.location.assign("lessons.html");
-    } catch (error) {
-      console.error("Kirish seansini yaratib bo‘lmadi:", error);
-      message.textContent =
-        "Kirish amalga oshmadi. Brauzer sozlamalarini tekshirib, qayta urinib ko‘ring.";
-      message.dataset.kind = "error";
-      message.classList.add("visible");
-    }
-  });
-}

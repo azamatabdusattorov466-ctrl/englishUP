@@ -23,10 +23,7 @@
           <img class="brand-logo" src="assets/edu-star-logo.png" alt="" />
           <span class="brand-name">Edu<span> Star</span></span>
         </a>
-        <div class="student-session">
-          <span class="student-greeting">Salom, <strong id="student-name"></strong></span>
-          <button class="student-logout" id="logout" type="button">Chiqish</button>
-        </div>
+        <a class="button button-small button-dark nav-cta" href="index.html">Bosh sahifa</a>
       </div>
     </header>
 
@@ -55,6 +52,17 @@
               data-module="speaking"
             >
               Exam Speaking Mocks
+            </button>
+            <button
+              class="module-tab"
+              id="writing-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="writing-panel"
+              data-module="writing"
+            >
+              Writing <span>(CEFR)</span>
             </button>
           </div>
 
@@ -139,7 +147,29 @@
             </article>
           </div>
 
-          <p class="student-demo-note">Kirish hozircha sinov rejimida. SMS orqali tasdiqlash keyinroq ulanadi.</p>
+          </div>
+
+          <div class="module-panel" id="writing-panel" role="tabpanel" aria-labelledby="writing-tab" hidden>
+            <div class="student-intro">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> CEFR O‘QUV MODULI</div>
+              <h1>Writing (CEFR)</h1>
+              <p>Darajangizga mos writing topshiriqlari, namunalar va tekshiruv materiallari bu bo‘limda joylanadi.</p>
+            </div>
+
+            <div class="lesson-grid">
+              <article class="lesson-card">
+                <div class="lesson-video">
+                  <video controls preload="metadata" playsinline>
+                    <source src="assets/videos/writing-part-1-2.mp4" type="video/mp4" />
+                    Brauzeringiz videoni o'ynata olmaydi.
+                  </video>
+                </div>
+                <div class="lesson-card-body">
+                  <span class="lesson-number">LESSON 01</span>
+                  <h2>Writing Part 1.2</h2>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
