@@ -198,9 +198,21 @@
                   </div>
                   <h2>Academic Reading — Test 1</h2>
                   <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
-                  <a class="button button-primary" href="reading-day-1.html" target="_blank" rel="noopener">Testni boshlash <span aria-hidden="true">↗</span></a>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-1.html">Testni boshlash <span aria-hidden="true">↗</span></button>
                 </article>
               </div>
+            </div>
+
+            <div class="reading-mock-view" id="reading-mock-view" hidden>
+              <div class="reading-mock-toolbar">
+                <span>Academic Reading — Test 1</span>
+                <button type="button" id="close-reading-mock" aria-label="Reading testni yopish">Testlar ro‘yxatiga qaytish</button>
+              </div>
+              <iframe
+                id="reading-mock-frame"
+                title="IELTS Academic Reading — Day 1"
+                loading="eager"
+              ></iframe>
             </div>
           </div>
         </div>
