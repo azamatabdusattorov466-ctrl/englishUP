@@ -23,10 +23,7 @@
           <img class="brand-logo" src="assets/edu-star-logo.png" alt="" />
           <span class="brand-name">Edu<span> Star</span></span>
         </a>
-        <div class="student-session">
-          <span class="student-greeting">Salom, <strong id="student-name"></strong></span>
-          <button class="student-logout" id="logout" type="button">Chiqish</button>
-        </div>
+        <a class="button button-small button-dark nav-cta" href="index.html">Bosh sahifa</a>
       </div>
     </header>
 
@@ -55,6 +52,28 @@
               data-module="speaking"
             >
               Exam Speaking Mocks
+            </button>
+            <button
+              class="module-tab"
+              id="writing-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="writing-panel"
+              data-module="writing"
+            >
+              Writing <span>(CEFR)</span>
+            </button>
+            <button
+              class="module-tab"
+              id="full-mock-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="full-mock-panel"
+              data-module="full-mock"
+            >
+              IELTS <span>Full Mock</span>
             </button>
           </div>
 
@@ -139,7 +158,117 @@
             </article>
           </div>
 
-          <p class="student-demo-note">Kirish hozircha sinov rejimida. SMS orqali tasdiqlash keyinroq ulanadi.</p>
+          </div>
+
+          <div class="module-panel" id="writing-panel" role="tabpanel" aria-labelledby="writing-tab" hidden>
+            <div class="student-intro">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> CEFR O‘QUV MODULI</div>
+              <h1>Writing (CEFR)</h1>
+              <p>Darajangizga mos writing topshiriqlari, namunalar va tekshiruv materiallari bu bo‘limda joylanadi.</p>
+            </div>
+
+            <div class="lesson-grid">
+              <article class="lesson-card">
+                <div class="lesson-video">
+                  <video controls preload="metadata" playsinline>
+                    <source src="assets/videos/writing-part-1-2.mp4" type="video/mp4" />
+                    Brauzeringiz videoni o'ynata olmaydi.
+                  </video>
+                </div>
+                <div class="lesson-card-body">
+                  <span class="lesson-number">LESSON 01</span>
+                  <h2>Writing Part 1.2</h2>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="module-panel" id="full-mock-panel" role="tabpanel" aria-labelledby="full-mock-tab" hidden>
+            <div class="reading-mock-library">
+              <div class="student-intro">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> READING FULL MOCK</div>
+                <h1>Reading Testlar to‘plami</h1>
+                <p>Haqiqiy IELTS Academic Reading formatidagi testlardan mashq qiling.</p>
+              </div>
+              <div class="reading-mock-grid">
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 1</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 1</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <a class="button button-primary" href="reading-day-1.html" target="_blank" rel="noopener">Testni boshlash <span aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+            </div>
+
+            <div class="mock-header">
+              <div class="student-intro">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> IELTS FULL MOCK</div>
+                <h1>Listening + Reading</h1>
+                <p>Mockni boshlashdan oldin ovoz va internet aloqangizni tekshirib oling.</p>
+              </div>
+              <div class="mock-timer" aria-live="polite">
+                <span>Qolgan vaqt</span>
+                <strong id="mock-time">60:00</strong>
+              </div>
+            </div>
+
+            <div class="mock-start" id="mock-start">
+              <div class="mock-start-card">
+                <span class="mock-section-label">FULL MOCK 01</span>
+                <h2>Listening va Reading</h2>
+                <div class="mock-details">
+                  <div><strong>10</strong><span>Savollar</span></div>
+                  <div><strong>60</strong><span>Daqiqa</span></div>
+                  <div><strong>2</strong><span>Bo‘lim</span></div>
+                </div>
+                <button class="button button-primary" id="start-mock" type="button">Mockni boshlash <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+
+            <form class="mock-test" id="mock-test" hidden>
+              <section class="mock-section" aria-labelledby="listening-title">
+                <div class="mock-section-heading">
+                  <span>01</span>
+                  <div>
+                    <p>Listening</p>
+                    <h2 id="listening-title">Qisqa audio mazmuni bo‘yicha tanlov</h2>
+                  </div>
+                </div>
+                <div class="mock-audio-note">
+                  <strong>Audio qismi</strong>
+                  <p>Haqiqiy IELTS audio fayli ulanmaguncha demo savollar matn asosida bajariladi.</p>
+                </div>
+                <div id="listening-questions" class="mock-questions"></div>
+              </section>
+
+              <section class="mock-section" aria-labelledby="reading-title">
+                <div class="mock-section-heading">
+                  <span>02</span>
+                  <div>
+                    <p>Reading</p>
+                    <h2 id="reading-title">Matn bo‘yicha savollar</h2>
+                  </div>
+                </div>
+                <article class="mock-passage">
+                  <h3>Urban gardens and community life</h3>
+                  <p>Urban gardening has become increasingly popular in cities around the world. Community gardens provide residents with small areas to grow vegetables, herbs and flowers, often on land that would otherwise remain unused. For many participants, gardening is not only a source of fresh food but also a way to meet neighbours and build stronger communities.</p>
+                  <p>Carefully planned gardens can improve local air quality and create habitats for insects and birds. They may also reduce stress and encourage physical activity. However, successful projects require reliable funding, clear rules and ongoing participation. When only a small group of residents takes responsibility, gardens may be neglected after the first season.</p>
+                </article>
+                <div id="reading-questions" class="mock-questions"></div>
+              </section>
+
+              <button class="button button-dark mock-submit" type="submit">Natijani ko‘rish <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <div class="mock-result" id="mock-result" hidden>
+              <span class="mock-section-label">Natija</span>
+              <h2 id="mock-score"></h2>
+              <p id="mock-result-text"></p>
+              <button class="button button-primary" id="restart-mock" type="button">Qayta boshlash <span aria-hidden="true">↗</span></button>
+            </div>
           </div>
         </div>
       </section>
@@ -148,7 +277,7 @@
     <footer class="site-footer">
       <div class="container footer-bottom">
         <span>© 2026 Edu Star. Barcha huquqlar himoyalangan.</span>
-        <a href="index.html#contact">Bosh sahifa</a>
+        <a href="index.html">Bosh sahifa</a>
       </div>
     </footer>
   </body>
