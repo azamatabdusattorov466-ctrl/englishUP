@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aloqa — Edu Star</title>
+    <link rel="icon" type="image/png" href="assets/edu-star-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Edu Star bosh sahifa">
+          <img class="brand-logo" src="assets/edu-star-logo.png" alt="" />
+          <span class="brand-name">Edu<span> Star</span></span>
+        </a>
+        <nav class="detail-page-nav" aria-label="Asosiy navigatsiya">
+          <a href="about.html">Biz haqimizda</a>
+          <a href="courses.html">Kurslar</a>
+          <a href="contact.html">Aloqa</a>
+          <a class="button button-small button-dark nav-cta" href="lessons.html">Real Exam</a>
+        </nav>
+      </div>
+    </header>
+    <main class="detail-page-main">
+      <section class="detail-hero">
+        <div class="container">
+          <div class="detail-hero-card">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Biz bilan bog‘laning</div>
+            <h1>Aloqa<span>.</span></h1>
+            <p>Savollaringiz uchun markaz bilan bog‘lanish ma’lumotlari bu yerga qo‘yiladi.</p>
+            <div class="contact-details">
+              <div class="contact-detail">
+                <strong>Telefon raqam</strong>
+                <a href="tel:+998941395767"><span>+998 94 139 57 67</span></a>
+              </div>
+              <div class="contact-detail">
+                <strong>Telegram</strong>
+                <a href="https://t.me/Hamdamaliyev" target="_blank" rel="noopener"><span>@Hamdamaliyev</span></a>
+              </div>
+              <div class="contact-detail">
+                <strong>Manzil</strong>
+                <span>Farg‘ona viloyati, Beshariq tumani, Yangi Family supermarketi binosi, 2-qavat. Mo‘ljal: Sud ro‘parasi</span>
+              </div>
+              <div class="contact-detail">
+                <strong>Ish vaqti</strong>
+                <span>Dush—Shan: 08:00—19:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container detail-content">
+        <article class="detail-card detail-card-wide contact-form-card">
+          <div class="detail-card-icon">✦</div>
+          <h2>Qabul va maslahatlashuv</h2>
+          <p>Ma’lumotlaringizni qoldiring. Tugmani bosganingizda Telegram chat ochiladi.</p>
+          <form class="telegram-form" id="telegram-contact-form">
+            <div class="telegram-form-grid">
+              <label>
+                <span>Ismingiz</span>
+                <input type="text" name="name" autocomplete="name" placeholder="Ismingiz" required />
+              </label>
+              <label>
+                <span>Telefon raqamingiz</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="+998 __ ___ __ __" required />
+              </label>
+              <label>
+                <span>Kurs</span>
+                <select name="course" required>
+                  <option value="" selected disabled>Kursni tanlang</option>
+                  <option value="English Kids">English Kids</option>
+                  <option value="Multilevel">Multilevel</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="IELTS">IELTS</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Xabaringiz</span>
+              <textarea name="message" rows="5" placeholder="Savolingizni yozing"></textarea>
+            </label>
+            <button class="button button-primary telegram-submit" type="submit">
+              Telegram orqali yuborish <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <span>© 2026 Edu Star. Barcha huquqlar himoyalangan.</span>
+        <a href="index.html">Bosh sahifa</a>
+      </div>
+    </footer>
+    <script>
+      const telegramForm = document.querySelector("#telegram-contact-form");
+
+      telegramForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(telegramForm);
+        const text = [
+          "Edu Star — aloqa xabari",
+          "",
+          `Ism: ${formData.get("name")}`,
+          `Telefon: ${formData.get("phone")}`,
+          `Kurs: ${formData.get("course")}`,
+          `Xabar: ${formData.get("message") || "-"}`,
+        ].join("\n");
+
+        window.open(`https://t.me/Hamdamaliyev?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+    </script>
+  </body>
+</html>
