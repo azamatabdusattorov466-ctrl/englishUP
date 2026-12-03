@@ -568,6 +568,7 @@ function showResults(){
   }
   const pct=Math.round(total/40*100);
   const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  window.parent.postMessage({ type: 'reading-mock-result', mockIndex: 1, band: Number(band) }, '*');
   html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
   document.getElementById('res-body').innerHTML=html;
   document.getElementById('res-overlay').style.display='flex';

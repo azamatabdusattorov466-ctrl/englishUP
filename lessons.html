@@ -15,6 +15,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <script src="lessons.js" defer></script>
+    <script src="grammar.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -66,6 +67,17 @@
             </button>
             <button
               class="module-tab"
+              id="grammar-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="grammar-panel"
+              data-module="grammar"
+            >
+              Grammar
+            </button>
+            <button
+              class="module-tab"
               id="listening-tab"
               type="button"
               role="tab"
@@ -84,7 +96,7 @@
               aria-controls="full-mock-panel"
               data-module="full-mock"
             >
-              IELTS <span>Full Mock</span>
+              IELTS <span>Full Reading</span>
             </button>
           </div>
 
@@ -204,10 +216,26 @@
             <div class="reading-placeholder">
               <div class="reading-placeholder-icon" aria-hidden="true">♫</div>
               <div>
-                <h2>Modul hozircha bo‘sh</h2>
-                <p>Savollar va audio fayllarni yuborganingizdan so‘ng shu yerga qo‘shaman.</p>
+                <h2>Soon...</h2>
+                <p>IELTS Listening mocklari va audio materiallari tez orada qo‘shiladi.</p>
               </div>
             </div>
+          </div>
+
+          <div class="module-panel" id="grammar-panel" role="tabpanel" aria-labelledby="grammar-tab" hidden>
+            <div class="student-intro">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> GRAMMAR</div>
+              <h1>Grammar</h1>
+              <p>Ingliz tili grammatikasining muhim mavzularini sodda izohlar, qoliplar va misollar bilan o‘rganing.</p>
+            </div>
+            <div class="grammar-list" id="grammar-lessons"></div>
+            <p class="grammar-sources">
+              Manbalar:
+              <a href="https://learnenglish.britishcouncil.org/grammar" target="_blank" rel="noopener noreferrer">British Council LearnEnglish</a>
+              va
+              <a href="https://dictionary.cambridge.org/grammar/british-grammar" target="_blank" rel="noopener noreferrer">Cambridge English Grammar Today</a>.
+              Izohlar o‘quvchilar uchun original tarzda yozilgan.
+            </p>
           </div>
 
           <div class="module-panel" id="full-mock-panel" role="tabpanel" aria-labelledby="full-mock-tab" hidden>
@@ -217,6 +245,7 @@
                 <h1>Reading Testlar to‘plami</h1>
                 <p>Haqiqiy IELTS Academic Reading formatidagi testlardan mashq qiling.</p>
               </div>
+              <p class="reading-mock-progress" id="reading-mock-progress" role="status" aria-live="polite"></p>
               <div class="reading-mock-grid">
                 <article class="reading-mock-card">
                   <div class="reading-mock-card-top">
@@ -225,20 +254,101 @@
                   </div>
                   <h2>Academic Reading — Test 1</h2>
                   <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
-                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-1.html">Testni boshlash <span aria-hidden="true">↗</span></button>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-1.html" data-mock-title="Academic Reading — Test 1" data-mock-day="DAY 1" data-mock-index="1">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 2</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 2</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-2.html" data-mock-title="Academic Reading — Test 2" data-mock-day="DAY 2" data-mock-index="2">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 3</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 3</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-3.html" data-mock-title="Academic Reading — Test 3" data-mock-day="DAY 3" data-mock-index="3">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 4</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 4</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-4.html" data-mock-title="Academic Reading — Test 4" data-mock-day="DAY 4" data-mock-index="4">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 5</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 5</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-5.html" data-mock-title="Academic Reading — Test 5" data-mock-day="DAY 5" data-mock-index="5">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 6</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 6</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-6.html" data-mock-title="Academic Reading — Test 6" data-mock-day="DAY 6" data-mock-index="6">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 7</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 7</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-7.html" data-mock-title="Academic Reading — Test 7" data-mock-day="DAY 7" data-mock-index="7">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 8</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 8</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-8.html" data-mock-title="Academic Reading — Test 8" data-mock-day="DAY 8" data-mock-index="8">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 9</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 9</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-9.html" data-mock-title="Academic Reading — Test 9" data-mock-day="DAY 9" data-mock-index="9">Testni boshlash <span aria-hidden="true">↗</span></button>
+                </article>
+                <article class="reading-mock-card">
+                  <div class="reading-mock-card-top">
+                    <span>DAY 10</span>
+                    <strong>40 ta savol</strong>
+                  </div>
+                  <h2>Academic Reading — Test 10</h2>
+                  <p>3 ta passage · 60 daqiqa · javob natijasi bilan</p>
+                  <button class="button button-primary" type="button" data-open-reading-mock="reading-day-10.html" data-mock-title="Academic Reading — Test 10" data-mock-day="DAY 10" data-mock-index="10">Testni boshlash <span aria-hidden="true">↗</span></button>
                 </article>
               </div>
             </div>
 
             <div class="reading-mock-view" id="reading-mock-view" hidden>
               <div class="reading-mock-toolbar">
-                <span>Academic Reading — Test 1</span>
+                <span id="reading-mock-title">Academic Reading — Test 1</span>
                 <button type="button" id="close-reading-mock" aria-label="Reading testni yopish">Testlar ro‘yxatiga qaytish</button>
               </div>
               <div class="reading-mock-start" id="reading-mock-start">
                 <div class="reading-mock-start-card">
-                  <span class="mock-section-label">FULL MOCK · DAY 1</span>
-                  <h2>Academic Reading — Test 1</h2>
+                  <span class="mock-section-label" id="reading-mock-day">FULL MOCK · DAY 1</span>
+                  <h2 id="reading-mock-start-title">Academic Reading — Test 1</h2>
                   <div class="mock-details">
                     <div><strong>40</strong><span>Savollar</span></div>
                     <div><strong>60</strong><span>Daqiqa</span></div>
@@ -251,6 +361,7 @@
                 id="reading-mock-frame"
                 title="IELTS Academic Reading — Day 1"
                 loading="eager"
+                sandbox="allow-scripts"
                 hidden
               ></iframe>
             </div>
